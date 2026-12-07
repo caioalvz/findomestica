@@ -53,7 +53,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .grid.wide-left { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; height: auto; padding: 14px; }
   .brand { padding-bottom: 12px; }
   .nav { flex-direction: row; overflow-x: auto; flex: none; }

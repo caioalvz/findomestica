@@ -154,6 +154,7 @@ async function showLock() {
 
 window.addEventListener('finhub:locked', () => { session.set(null); showLock(); });
 window.addEventListener('hashchange', () => { if (!$('app').hidden) render(); });
+window.addEventListener('finhub:changed', () => { if (!$('app').hidden) render(); });
 
 async function start() {
   $('app').hidden = false;

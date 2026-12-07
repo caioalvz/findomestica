@@ -1,5 +1,5 @@
 // Servidor estático mínimo para desenvolvimento local. O app em si é 100% front-end
-// e é publicado no GitHub Pages (GitHub Pages, pasta docs/).
+// e é publicado pelo GitHub Pages a partir da pasta docs/.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';

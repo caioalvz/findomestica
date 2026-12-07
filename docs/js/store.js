@@ -154,11 +154,10 @@ async function derive(pin, saltHex) {
 }
 
 export function createStore(storage, { seed = true, clock = () => new Date() } = {}) {
-  let db = null;
-  try {
-    const raw = storage.getItem(STORAGE_KEY);
-    if (raw) db = JSON.parse(raw);
-  } catch { db = null; }
+  const load = () => {
+    try { return JSON.parse(storage.getItem(STORAGE_KEY)); } catch { return null; }
+  };
+  let db = load();
   const fresh = !db;
   if (!db) {
     db = emptyDb();
@@ -265,6 +264,8 @@ export function createStore(storage, { seed = true, clock = () => new Date() } =
 
   return {
     isFresh: () => fresh,
+    // relê os dados salvos (usado quando outra aba grava)
+    reload: () => { db = load() ?? db; },
 
     // ----- perfil e PIN -----
     profile: () => ({ name: profileName() }),
@@ -345,7 +346,8 @@ export function createStore(storage, { seed = true, clock = () => new Date() } =
         categories: listCategories(month).filter((c) => c.type === 'expense'),
         upcoming: pendingExpenses.filter((t) => t.date < to)
           .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id)).slice(0, 6).map(withCat),
-        recent: db.transactions.filter((t) => inRange(t, from, to)).sort(byDateDesc).slice(0, 6).map(withCat),
+        // as últimas lançadas primeiro, para o novo lançamento aparecer na hora
+        recent: db.transactions.filter((t) => inRange(t, from, to)).sort((a, b) => b.id - a.id).slice(0, 6).map(withCat),
         flow: flowSeries(month, 6), goals: db.goals.map((g) => ({ ...g })),
       };
     },

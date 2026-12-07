@@ -27,7 +27,6 @@
 .badge.red { background: var(--red-soft); color: var(--red); }
 .badge.amber { background: var(--amber-soft); color: var(--amber); }
 .badge.indigo { background: var(--primary-soft); color: var(--primary); }
-.badge.tone-green, .badge.tone-pink, .badge.tone-blue, .badge.tone-purple, .badge.tone-orange, .badge.tone-indigo, .badge.tone-gray { }
 
 .icon-tile { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; }
 .icon-tile svg { width: 22px; height: 22px; }
@@ -155,3 +154,9 @@
 .toast { background: var(--text); color: #fff; padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow); font-weight: 500; animation: toast-in .2s ease; }
 .toast.err { background: var(--red); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+
+.ods-intro { color: var(--text-muted); margin: -8px 0 16px; }
+.ods-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.ods-number { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none; color: #fff; font-size: 26px; font-weight: 800; }
+.ods-goal { font-weight: 600; margin-bottom: 8px; }
+.ods-text { color: var(--text-muted); }

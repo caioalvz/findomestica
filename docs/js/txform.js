@@ -1,5 +1,5 @@
 import { api } from './api.js';
-import { esc, fromCents, localDate, openModal, thisMonth, toCents, toast } from './ui.js';
+import { esc, fromCents, localDate, monthLabel, openModal, thisMonth, toCents, toast } from './ui.js';
 
 const KIND_LABEL = { expense: 'Despesa', income: 'Receita' };
 
@@ -46,14 +46,18 @@ export async function openTransactionModal({ kind, tx, month, onDone }) {
         id: tx?.id, kind: f.kind, description: f.description, amountCents, date: f.date,
         status: f.status, categoryId: f.categoryId ? Number(f.categoryId) : null,
       });
-      toast(tx ? 'Lançamento atualizado' : 'Lançamento salvo');
+      const saved = tx ? 'Lançamento atualizado' : 'Lançamento salvo';
+      const savedMonth = f.date.slice(0, 7);
+      toast(savedMonth === month ? saved : `${saved} em ${monthLabel(savedMonth)}`);
       onDone?.();
     },
   });
 
   const select = form.querySelector('[name=categoryId]');
   const fill = (k) => {
-    select.innerHTML = `<option value="">Sem categoria</option>${categoryOptions(cats, k, tx?.categoryId)}`;
+    // lançamento novo já vem com uma categoria, para entrar nas barras de orçamento
+    const selected = tx ? tx.categoryId : cats.find((c) => c.type === k)?.id;
+    select.innerHTML = `<option value="">Sem categoria</option>${categoryOptions(cats, k, selected)}`;
   };
   fill(current);
   form.querySelector('select[name=kind]')?.addEventListener('change', (e) => fill(e.target.value));

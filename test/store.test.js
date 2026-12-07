@@ -197,3 +197,18 @@ test('dev static server serves the app shell and blocks traversal', async () => 
   assert.equal((await fetch(`${base}/nao-existe.js`)).status, 404);
   server.close();
 });
+
+test('new entry shows first in recent, even with an earlier date', () => {
+  const st = newStore();
+  const { id } = st.createTransaction({ kind: 'expense', description: 'Pão', amountCents: 500, date: `${month}-01` });
+  assert.equal(st.dashboard(month).recent[0].id, id);
+});
+
+test('reload picks up what another tab saved', () => {
+  const storage = memoryStorage();
+  const a = createStore(storage);
+  const b = createStore(storage);
+  a.saveProfile('Aba A');
+  b.reload();
+  assert.equal(b.profile().name, 'Aba A');
+});

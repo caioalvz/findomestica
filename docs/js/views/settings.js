@@ -57,8 +57,42 @@ export async function render() {
         <div><strong>Seus dados ficam só neste navegador</strong>
           <p>O FinHub não envia nada para servidores: tudo é guardado no armazenamento local deste aparelho. Limpar os dados do navegador apaga as finanças, então baixe um backup com frequência. O PIN é um bloqueio de tela e não criptografa os dados.</p></div>
       </div>
-    </div>`;
+    </div>
+    ${odsSection()}`;
 }
+
+const ODS = [
+  {
+    number: 8, color: '#a21942', title: 'Trabalho Decente e Crescimento Econômico', role: 'ODS principal',
+    goal: 'Meta 8.10: ampliar o acesso a serviços financeiros para todos.',
+    text: 'O FinHub promove educação e inclusão financeira: qualquer pessoa organiza o orçamento da casa de graça, sem cadastro, e aprende a ler a própria saúde financeira pelos relatórios.',
+  },
+  {
+    number: 1, color: '#e5243b', title: 'Erradicação da Pobreza', role: 'ODS complementar',
+    goal: 'Meta 1.4: garantir acesso a recursos econômicos e serviços financeiros.',
+    text: 'Planejar gastos, evitar contas atrasadas e formar uma reserva de emergência reduzem a vulnerabilidade financeira das famílias, sobretudo as de renda apertada.',
+  },
+];
+
+const odsSection = () => `
+  <div class="section-head" id="sobre"><h2>Sobre o FinHub</h2></div>
+  <div class="card">
+    <p><strong>O FinHub é um hub de finanças domésticas</strong> que reúne receitas, despesas, vencimentos, orçamentos por categoria, metas de economia e relatórios em um só lugar. É gratuito, não exige cadastro e funciona direto no navegador.</p>
+    <p class="ods-text" style="margin-top:10px">Desenvolvido como Projeto Integrador, o objetivo é ajudar famílias a enxergar para onde vai o dinheiro, planejar os gastos e formar uma reserva.</p>
+  </div>
+  <div class="section-head"><h2>Objetivos de Desenvolvimento Sustentável (ODS)</h2></div>
+  <p class="ods-intro">Este projeto está alinhado à Agenda 2030 da Organização das Nações Unidas (ONU).</p>
+  <div class="grid cols-2">
+    ${ODS.map((o) => `
+      <div class="card">
+        <div class="ods-head">
+          <span class="ods-number" style="background:${o.color}">${o.number}</span>
+          <div><div class="cat-name">ODS ${o.number} · ${o.title}</div><div class="cat-sub">${o.role}</div></div>
+        </div>
+        <p class="ods-goal">${o.goal}</p>
+        <p class="ods-text">${o.text}</p>
+      </div>`).join('')}
+  </div>`;
 
 const pinField = (id, label) => `<div class="field"><label>${label}</label><input type="password" name="${id}" inputmode="numeric" maxlength="8" autocomplete="off" required></div>`;
 

@@ -1,4 +1,4 @@
-import { createStore, memoryStorage } from './store.js';
+import { createStore, memoryStorage, STORAGE_KEY } from './store.js';
 
 // Todos os dados ficam no navegador (localStorage). Se ele estiver bloqueado
 // (aba privada, política do navegador), o app segue funcionando só em memória.
@@ -15,6 +15,13 @@ function pickStorage() {
 const { storage, persistent } = pickStorage();
 const store = createStore(storage);
 export const storageIsPersistent = persistent;
+
+// outra aba salvou: relê os dados para não sobrescrevê-los e atualiza a tela
+window.addEventListener('storage', (e) => {
+  if (e.key !== STORAGE_KEY) return;
+  store.reload();
+  window.dispatchEvent(new Event('finhub:changed'));
+});
 
 // "Sessão" = estado de desbloqueio da aba atual. É só um bloqueio de tela.
 const UNLOCK_KEY = 'finhub:unlocked';

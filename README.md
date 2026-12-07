@@ -43,7 +43,7 @@ CSV com `data;descrição;valor`. Datas em `DD/MM/AAAA` ou `AAAA-MM-DD`. Valores
 ## Estrutura
 
 - `docs/` o site: `index.html`, `css/` e `js/` (módulos ES; uma view por tela em `js/views/`)
-- `public/js/store.js` toda a lógica de dados (sem DOM, testável no Node)
-- `public/js/api.js` liga as telas ao store, aplica o bloqueio de tela e faz os downloads
+- `docs/js/store.js` toda a lógica de dados (sem DOM, testável no Node)
+- `docs/js/api.js` liga as telas ao store, aplica o bloqueio de tela e faz os downloads
 - `server/index.js` servidor estático só para desenvolvimento
 - `test/` testes com `node:test`
